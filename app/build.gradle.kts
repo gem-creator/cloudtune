@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.cloudtune.app"
-    compileSdk = 34
+    compileSdk = 33
 
     defaultConfig {
         applicationId = "com.cloudtune.app"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 33
         versionCode = 1
         versionName = "1.0.0"
         vectorDrawables {
