@@ -1,11 +1,10 @@
 package com.cloudtune.app.ui
 
 import android.os.Bundle
-import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.cloudtune.app.R
 import com.cloudtune.app.databinding.ActivityMainBinding
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -16,21 +15,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, HomeFragment.newInstance())
+            .replace(R.id.fragment_container, HomeFragment())
             .commit()
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_home -> showFragment(HomeFragment.newInstance())
-                R.id.nav_search -> showFragment(SearchFragment.newInstance())
-                R.id.nav_player -> showFragment(PlayerFragment.newInstance())
-                R.id.nav_downloads -> showFragment(DownloadsFragment.newInstance())
+                R.id.nav_home -> showFragment(HomeFragment())
+                R.id.nav_search -> showFragment(SearchFragment())
+                R.id.nav_player -> showFragment(PlayerFragment())
+                R.id.nav_downloads -> showFragment(DownloadsFragment())
                 else -> false
             }
         }
 
-        binding.nowPlayingBar.setOnClickListener {
-            showFragment(PlayerFragment.newInstance())
+        binding.root.findViewById<View>(R.id.now_playing_bar).setOnClickListener {
+            showFragment(PlayerFragment())
             binding.bottomNav.selectedItemId = R.id.nav_player
         }
     }
@@ -42,6 +41,4 @@ class MainActivity : AppCompatActivity() {
             .commit()
         return true
     }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean = super.onOptionsItemSelected(item)
 }

@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.cloudtune.app.R
 import com.cloudtune.app.databinding.FragmentSearchBinding
 import com.cloudtune.app.model.Song
 import com.cloudtune.app.network.MusicRepository
@@ -19,7 +18,7 @@ import com.cloudtune.app.network.MusicRepository
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
-    private val repository = MusicRepository(requireContext())
+    private val repository by lazy { MusicRepository(requireContext()) }
     private val mainHandler = Handler(Looper.getMainLooper())
     private var currentAdapter: SongsAdapter? = null
 
@@ -34,14 +33,16 @@ class SearchFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.tilSearch.setEndIconOnClickListener {
-            performSearch(binding.etSearch.text?.toString())
+            performSearch(binding.etSearch.text?.toString() ?: "")
         }
 
         binding.etSearch.setOnEditorActionListener(TextView.OnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                performSearch(binding.etSearch.text?.toString())
+                performSearch(binding.etSearch.text?.toString() ?: "")
                 true
-            } else false
+            } else {
+                false
+            }
         })
 
         binding.etSearch.addTextChangedListener(object : TextWatcher {
@@ -59,14 +60,10 @@ class SearchFragment : Fragment() {
     private fun performSearch(query: String) {
         if (query.isBlank()) return
         binding.tvEmpty.visibility = View.GONE
-        currentAdapter = SongsAdapter(emptyList(), { song -> openPlayer(song) }, requireContext())
-        binding.rvResults.adapter = currentAdapter
 
         repository.searchAsync(query) { results ->
             mainHandler.post {
-                if (results.isEmpty()) {
-                    binding.tvEmpty.visibility = View.VISIBLE
-                }
+                binding.tvEmpty.visibility = if (results.isEmpty()) View.VISIBLE else View.GONE
                 currentAdapter = SongsAdapter(results, { song -> openPlayer(song) }, requireContext())
                 binding.rvResults.adapter = currentAdapter
             }

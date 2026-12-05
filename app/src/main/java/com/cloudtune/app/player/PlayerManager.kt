@@ -12,12 +12,16 @@ import com.cloudtune.app.model.Song
 
 class PlayerManager private constructor(private val context: Context) {
     private val appContext = context.applicationContext
-    private val player by lazy {
+
+    private val player: ExoPlayer by lazy {
         ExoPlayer.Builder(appContext).build().apply {
-            audioAttributes = AudioAttributes.Builder()
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .build()
+            setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build(),
+                false
+            )
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
                     onStateChange?.invoke(state)
@@ -43,16 +47,28 @@ class PlayerManager private constructor(private val context: Context) {
         requestAudioFocus()
     }
 
-    fun pause() = player.pause()
-    fun resume() = player.play()
+    fun pause() {
+        player.pause()
+    }
+
+    fun resume() {
+        player.play()
+    }
+
     fun isPlaying(): Boolean = player.isPlaying
+
+    fun seekTo(pos: Long) {
+        player.seekTo(pos)
+    }
+
+    fun duration(): Long = player.duration
+
+    fun currentPosition(): Long = player.currentPosition
+
     fun release() {
         player.release()
         abandonAudioFocus()
     }
-    fun seekTo(pos: Long) = player.seekTo(pos)
-    fun duration(): Long = player.duration
-    fun currentPosition(): Long = player.currentPosition
 
     private fun requestAudioFocus() {
         val am = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -67,7 +83,7 @@ class PlayerManager private constructor(private val context: Context) {
                 .build()
             am.requestAudioFocus(request)
         } else {
-            am.requestAudioFocus(null, android.media.AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+            am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         }
     }
 
@@ -77,7 +93,9 @@ class PlayerManager private constructor(private val context: Context) {
     }
 
     companion object {
-        @Volatile private var instance: PlayerManager? = null
+        @Volatile
+        private var instance: PlayerManager? = null
+
         fun get(context: Context): PlayerManager {
             return instance ?: synchronized(this) {
                 instance ?: PlayerManager(context).also { instance = it }

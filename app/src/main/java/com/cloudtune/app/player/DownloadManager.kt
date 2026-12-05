@@ -45,7 +45,7 @@ class DownloadManager(private val context: Context) {
         while (input.read(buffer).also { count = it } != -1) {
             output.write(buffer, 0, count)
             total += count
-            onProgress.invoke(((total * 100) / maxOf(1L, total)).coerceAtMost(100))
+            onProgress.invoke(((total * 100) / maxOf(1L, total)).coerceAtMost(100L).toInt())
         }
     }
 

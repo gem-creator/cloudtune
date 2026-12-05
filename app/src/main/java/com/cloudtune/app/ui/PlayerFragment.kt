@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.cloudtune.app.R
@@ -13,17 +14,29 @@ import com.cloudtune.app.model.Song
 import com.cloudtune.app.player.DownloadManager
 import com.cloudtune.app.player.MediaPlaybackService
 import com.cloudtune.app.player.PlayerManager
-import com.cloudtune.app.utils.App
-import coil3.Coil
+import com.cloudtune.app.utils.ImageLoader
 
 class PlayerFragment : Fragment() {
     private var _binding: FragmentPlayerBinding? = null
     private val binding get() = _binding!!
-    private val player = PlayerManager.get(requireContext())
-    private val downloader = DownloadManager(requireContext())
+    private val player by lazy { PlayerManager.get(requireContext()) }
+    private val downloader by lazy { DownloadManager(requireContext()) }
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var updateRunnable: Runnable? = null
     private var currentSong: Song? = null
+
+    private val updateRunnable = object : Runnable {
+        override fun run() {
+            if (_binding != null) {
+                val pos = player.currentPosition()
+                val dur = player.duration()
+                if (dur > 0) {
+                    binding.pbProgress.progress = ((pos * 1000) / dur).coerceIn(0, 1000).toInt()
+                    binding.tvCurrent.text = formatTime(pos)
+                }
+            }
+            mainHandler.postDelayed(this, 1000)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -40,25 +53,12 @@ class PlayerFragment : Fragment() {
         bindSong(song)
 
         binding.btnPlayPause.setOnClickListener { togglePlay() }
-        binding.btnPrev.setOnClickListener { /* prev handled by queue */ }
-        binding.btnNext.setOnClickListener { /* next handled by queue */ }
         binding.btnDownload.setOnClickListener { toggleDownload() }
         binding.btnShare.setOnClickListener { shareSong() }
-        binding.btnMore.setOnClickListener { /* more options */ }
 
-        binding.pbProgress.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
-                if (fromUser) player.seekTo((progress * player.duration() / 1000).coerceAtLeast(0))
-            }
-            override fun onStartTrackingTouch(seekBar: SeekBar) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar) {}
-        })
-
-        player.onStateChange = { state ->
-            mainHandler.post { updatePlayButton() }
-        }
+        player.onStateChange = { mainHandler.post { updatePlayButton() } }
         updatePlayButton()
-        startProgressUpdates()
+        mainHandler.post(updateRunnable)
     }
 
     private fun bindSong(song: Song?) {
@@ -66,23 +66,18 @@ class PlayerFragment : Fragment() {
         binding.tvTitle.text = song.title
         binding.tvArtist.text = song.artists
         binding.tvAlbum.text = song.album
-        Coil.with(requireContext())
-            .load(song.imageUrl.ifEmpty { "https://via.placeholder.com/300" })
-            .placeholder(R.drawable.ic_cover_placeholder)
-            .into(binding.ivArt)
+        ImageLoader.load(song.imageUrl, binding.ivArt, R.drawable.ic_cover_placeholder)
 
-        val mins = song.duration.toIntOrNull() ?: 0
-        binding.tvDuration.text = "${mins / 60}:${mins % 60}".let { if (it == "0:0") "3:45" else it }
+        val seconds = song.duration.toLongOrNull() ?: 0L
+        binding.tvDuration.text = formatTime(seconds * 1000)
 
-        val already = downloader.isLocalFilePresent(song)
         binding.btnDownload.setImageResource(
-            if (already) R.drawable.ic_delete else R.drawable.ic_download
+            if (downloader.isLocalFilePresent(song)) R.drawable.ic_delete else R.drawable.ic_download
         )
 
         player.play(song)
-        // start foreground service for background playback
         requireContext().startService(
-            android.content.Intent(requireContext(), MediaPlaybackService::class.java)
+            Intent(requireContext(), MediaPlaybackService::class.java)
                 .setAction(MediaPlaybackService.ACTION_PLAY_PAUSE)
         )
     }
@@ -93,6 +88,7 @@ class PlayerFragment : Fragment() {
     }
 
     private fun updatePlayButton() {
+        if (_binding == null) return
         binding.btnPlayPause.setImageResource(
             if (player.isPlaying()) R.drawable.ic_pause else R.drawable.ic_play
         )
@@ -107,7 +103,7 @@ class PlayerFragment : Fragment() {
         } else {
             downloader.download(song, { }, { path ->
                 mainHandler.post {
-                    binding.btnDownload.setImageResource(R.drawable.ic_delete)
+                    if (path != null) binding.btnDownload.setImageResource(R.drawable.ic_delete)
                 }
             })
         }
@@ -115,27 +111,12 @@ class PlayerFragment : Fragment() {
 
     private fun shareSong() {
         val song = currentSong ?: return
-        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+        val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(android.content.Intent.EXTRA_SUBJECT, song.title)
-            putExtra(android.content.Intent.EXTRA_TEXT, "${song.title} by ${song.artists}\n${song.permaUrl}")
+            putExtra(Intent.EXTRA_SUBJECT, song.title)
+            putExtra(Intent.EXTRA_TEXT, "${song.title} by ${song.artists}\n${song.permaUrl}")
         }
         startActivity(Intent.createChooser(intent, "Share"))
-    }
-
-    private fun startProgressUpdates() {
-        updateRunnable = object : Runnable {
-            override fun run() {
-                val pos = player.currentPosition()
-                val dur = player.duration()
-                if (dur > 0) {
-                    binding.pbProgress.progress = ((pos * 1000) / dur).coerceIn(0, 1000)
-                    binding.tvCurrent.text = formatTime(pos)
-                }
-                mainHandler.postDelayed(this, 1000)
-            }
-        }
-        mainHandler.post(updateRunnable!!)
     }
 
     private fun formatTime(ms: Long): String {
@@ -151,7 +132,7 @@ class PlayerFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         updatePlayButton()
-        startProgressUpdates()
+        mainHandler.post(updateRunnable)
     }
 
     override fun onDestroyView() {
@@ -162,11 +143,11 @@ class PlayerFragment : Fragment() {
 
     companion object {
         fun newInstance(song: Song? = null): PlayerFragment {
-            val frag = PlayerFragment()
+            val fragment = PlayerFragment()
             val args = Bundle()
             args.putParcelable("song", song)
-            frag.arguments = args
-            return frag
+            fragment.arguments = args
+            return fragment
         }
     }
 }

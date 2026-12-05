@@ -56,7 +56,7 @@ data class Song(
                     encryptedMediaUrl = parcel.readString() ?: "",
                     mediaPreviewUrl = parcel.readString() ?: "",
                     permaUrl = parcel.readString() ?: "",
-                    isDownloaded = parcel.readByte() != 0,
+                    isDownloaded = parcel.readByte().toInt() != 0,
                     localPath = parcel.readString() ?: ""
                 )
             }

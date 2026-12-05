@@ -10,9 +10,7 @@ import com.cloudtune.app.databinding.ItemSongListBinding
 import com.cloudtune.app.model.Song
 import com.cloudtune.app.player.DownloadManager
 import com.cloudtune.app.player.PlayerManager
-import com.cloudtune.app.utils.App
-import coil3.Coil
-import coil3.request.ImageRequest
+import com.cloudtune.app.utils.ImageLoader
 
 class SongsAdapter(
     private val songs: List<Song>,
@@ -35,24 +33,18 @@ class SongsAdapter(
         val b = holder.binding
         b.tvTitle.text = song.title
         b.tvSubtitle.text = "${song.artists} • ${song.album}"
+        ImageLoader.load(song.imageUrl, b.ivArt, R.drawable.ic_cover_placeholder)
 
-        Coil.with(context)
-            .load(song.imageUrl.ifEmpty { "https://via.placeholder.com/150" })
-            .placeholder(R.drawable.ic_cover_placeholder)
-            .into(b.ivArt)
-
-        val isDown = downloader.isLocalFilePresent(song)
+        val alreadyDownloaded = downloader.isLocalFilePresent(song)
         b.btnDownload.setImageResource(
-            if (isDown) R.drawable.ic_delete else R.drawable.ic_download
+            if (alreadyDownloaded) R.drawable.ic_delete else R.drawable.ic_download
         )
         b.btnDownload.setOnClickListener {
-            if (isDown) {
+            if (downloader.isLocalFilePresent(song)) {
                 downloader.delete(song)
                 Toast.makeText(context, R.string.msg_removed, Toast.LENGTH_SHORT).show()
             } else {
-                downloader.download(song, { progress ->
-                    // progress updates could be shown; kept minimal
-                }, { path ->
+                downloader.download(song, { }, { path ->
                     if (path != null) {
                         Toast.makeText(context, R.string.msg_downloaded, Toast.LENGTH_SHORT).show()
                         notifyItemChanged(position)

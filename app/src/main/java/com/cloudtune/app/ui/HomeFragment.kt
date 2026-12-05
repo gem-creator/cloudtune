@@ -15,7 +15,7 @@ import com.cloudtune.app.network.MusicRepository
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    private val repository = MusicRepository(requireContext())
+    private val repository by lazy { MusicRepository(requireContext()) }
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreateView(
@@ -25,7 +25,7 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         val categories = resources.getStringArray(R.array.categories)
@@ -35,20 +35,18 @@ class HomeFragment : Fragment() {
             requireContext()
         )
 
-        val hitsAdapter = SongsAdapter(emptyList(), { song -> openPlayer(song) }, requireContext())
-        binding.rvHits.adapter = hitsAdapter
+        binding.rvHits.adapter = SongsAdapter(emptyList(), { song -> openPlayer(song) }, requireContext())
         binding.rvRecommended.adapter = SongsAdapter(emptyList(), { song -> openPlayer(song) }, requireContext())
 
-        loadSongs("bollywood hits", hitsAdapter)
+        loadSongs("bollywood hits")
     }
 
-    private fun loadSongs(query: String, adapter: SongsAdapter? = null) {
+    private fun loadSongs(query: String) {
         repository.searchAsync(query) { results ->
             mainHandler.post {
-                if (results.isNotEmpty() && adapter != null) {
-                    // Rebuild adapter with new list
-                    val newAdapter = SongsAdapter(results, { song -> openPlayer(song) }, requireContext())
-                    binding.rvHits.adapter = newAdapter
+                if (results.isNotEmpty()) {
+                    binding.rvHits.adapter = SongsAdapter(results, { song -> openPlayer(song) }, requireContext())
+                    binding.rvRecommended.adapter = SongsAdapter(results, { song -> openPlayer(song) }, requireContext())
                 }
             }
         }
