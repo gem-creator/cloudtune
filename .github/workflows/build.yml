@@ -18,22 +18,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: "11076708"
-          packages: platform-tools;platforms;android-34;build-tools;34.0.0
-          accept-android-sdk-licenses: true
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Configure Android SDK location
         run: |
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
 
       - name: Build debug APK
-        run: gradle assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

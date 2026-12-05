@@ -1,15 +1,28 @@
 #!/usr/bin/env bash
-# Gradle wrapper startup script for CloudTune.
-# Requires the `gradle` command on PATH (provided by CI via setup-gradle).
-set -e
+# CloudTune Gradle wrapper (bootstrap).
+# Uses `gradle` on PATH if available; otherwise downloads Gradle 8.0 once into ~/.cloudtune-gradle.
+set -euo pipefail
 
-APP_NAME="Gradle"
-APP_BASE_NAME=$(basename "$0")
+GRADLE_VERSION="8.0"
+INSTALL_DIR="$HOME/.cloudtune-gradle"
+GRADLE_BIN="$INSTALL_DIR/gradle-${GRADLE_VERSION}/bin/gradle"
+DOWNLOAD_URL="https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
 
+# 1) Use system gradle if present
 if command -v gradle >/dev/null 2>&1; then
   exec gradle "$@"
-else
-  echo "ERROR: 'gradle' command not found on PATH." >&2
-  echo "Install Gradle or run this project via GitHub Actions (see .github/workflows/build.yml)." >&2
-  exit 1
 fi
+
+# 2) Use previously downloaded gradle
+if [[ -x "$GRADLE_BIN" ]]; then
+  exec "$GRADLE_BIN" "$@"
+fi
+
+# 3) Download and bootstrap
+echo "Gradle not found on PATH; downloading Gradle ${GRADLE_VERSION}..." >&2
+mkdir -p "$INSTALL_DIR"
+TMPZIP="$(mktemp)"
+curl -fsSL --max-time 300 "$DOWNLOAD_URL" -o "$TMPZIP"
+unzip -q -o "$TMPZIP" -d "$INSTALL_DIR"
+rm -f "$TMPZIP"
+exec "$GRADLE_BIN" "$@"
