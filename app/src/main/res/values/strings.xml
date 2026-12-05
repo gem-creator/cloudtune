@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">CloudTune</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_player">Player</string>
+    <string name="nav_downloads">Downloads</string>
+
+    <string name="home_header">CloudTune</string>
+    <string name="home_subheader">Free music streaming</string>
+    <string name="category_trending">Trending</string>
+    <string name="category_albums">Albums</string>
+    <string name="category_artists">Artists</string>
+    <string name="section_hits">Hits</string>
+    <string name="section_recent">Recently Played</string>
+    <string name="section_recommended">For You</string>
+    <string name="see_all">See All</string>
+    <string name="empty_search">No songs found</string>
+    <string name="empty_downloads">No downloads yet</string>
+    <string name="downloads_subheader">Tap a song to play it offline</string>
+    <string name="search_hint">Search songs, artists, albums…</string>
+    <string name="playing_now">Now Playing</string>
+    <string name="paused">Paused</string>
+    <string name="downloading">Downloading…</string>
+    <string name="download">Download</string>
+    <string name="downloaded">Downloaded</string>
+    <string name="remove_download">Remove</string>
+    <string name="stream">Stream</string>
+    <string name="album">Album</string>
+    <string name="artist">Artist</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown_album">Unknown Album</string>
+    <string name="error_network">Unable to reach the music service. Check your connection.</string>
+    <string name="error_playback">Could not play this track.</string>
+    <string name="msg_downloaded">Saved to downloads</string>
+    <string name="msg_removed">Removed from downloads</string>
+    <string name="button_ok">OK</string>
+    <string name="content_desc_song_cover">Song cover art</string>
+    <string name="content_desc_play">Play</string>
+    <string name="content_desc_pause">Pause</string>
+    <string name="content_desc_download">Download song</string>
+    <string name="content_desc_search">Search</string>
+</resources>
