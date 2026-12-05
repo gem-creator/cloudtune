@@ -10,6 +10,6 @@ allprojects {
     }
 }
 
-tasks.register("clean", Delete) {
-    delete(rootProject.buildDir)
-}
+// The Android/Gradle plugins already provide a built-in `clean` task
+// that deletes the build directory, so no custom registration is needed.
+
