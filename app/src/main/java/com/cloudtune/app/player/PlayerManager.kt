@@ -17,8 +17,8 @@ class PlayerManager private constructor(private val context: Context) {
         ExoPlayer.Builder(appContext).build().apply {
             setAudioAttributes(
                 AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
                     .build(),
                 false
             )

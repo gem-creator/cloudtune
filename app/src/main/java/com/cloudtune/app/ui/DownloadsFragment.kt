@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import com.cloudtune.app.R
 import com.cloudtune.app.databinding.FragmentDownloadsBinding
 import com.cloudtune.app.model.Song
 import com.cloudtune.app.player.DownloadManager

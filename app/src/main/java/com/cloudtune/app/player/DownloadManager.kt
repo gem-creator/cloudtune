@@ -3,7 +3,6 @@ package com.cloudtune.app.player
 import android.content.Context
 import android.os.Environment
 import com.cloudtune.app.model.Song
-import com.cloudtune.app.utils.App
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
