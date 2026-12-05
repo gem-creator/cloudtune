@@ -4,7 +4,7 @@
 # Downloads it once into ~/.cloudtune-gradle if not already present.
 set -euo pipefail
 
-GRADLE_VERSION="8.0"
+GRADLE_VERSION="8.2"
 INSTALL_DIR="$HOME/.cloudtune-gradle"
 GRADLE_BIN="$INSTALL_DIR/gradle-${GRADLE_VERSION}/bin/gradle"
 DOWNLOAD_URL="https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
