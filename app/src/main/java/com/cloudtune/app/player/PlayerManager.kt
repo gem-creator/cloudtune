@@ -36,7 +36,11 @@ class PlayerManager private constructor(private val context: Context) {
 
     fun play(song: Song) {
         currentSong = song
-        val url = song.mediaPreviewUrl.ifEmpty { song.encryptedMediaUrl }
+        val url = if (song.localPath.isNotBlank()) {
+            android.net.Uri.fromFile(java.io.File(song.localPath)).toString()
+        } else {
+            song.mediaPreviewUrl.ifEmpty { song.encryptedMediaUrl }
+        }
         if (url.isEmpty()) {
             onError?.invoke("No stream URL available")
             return

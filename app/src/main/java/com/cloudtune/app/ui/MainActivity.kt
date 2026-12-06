@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showFragment(fragment: androidx.fragment.app.Fragment, addToBackStack: Boolean) {
+    private fun showFragment(fragment: androidx.fragment.app.Fragment, addToBackStack: Boolean = false) {
         val transaction = supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
         if (addToBackStack) transaction.addToBackStack(null)

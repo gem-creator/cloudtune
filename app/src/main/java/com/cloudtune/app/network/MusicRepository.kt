@@ -11,25 +11,25 @@ import kotlinx.coroutines.withContext
 class MusicRepository(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    suspend fun search(query: String): List<Song> {
-        return withContext(Dispatchers.IO) {
-            try {
-                val response = ApiClient.get().search(query = query).execute()
-                if (response.isSuccessful && response.body() != null) {
-                    response.body()!!.results.map { it.toSong() }
-                } else {
-                    emptyList()
-                }
-            } catch (e: Exception) {
-                emptyList()
-            }
+    suspend fun trending(): List<Song> = withContext(Dispatchers.IO) {
+        JioSaavnApi.getTrendingSongs()
+    }
+
+    suspend fun search(query: String): List<Song> = withContext(Dispatchers.IO) {
+        JioSaavnApi.searchSongs(query)
+    }
+
+    fun trendingAsync(onResult: (List<Song>) -> Unit) {
+        scope.launch {
+            val result = trending()
+            withContext(Dispatchers.Main) { onResult(result) }
         }
     }
 
     fun searchAsync(query: String, onResult: (List<Song>) -> Unit) {
         scope.launch {
-            val results = search(query)
-            withContext(Dispatchers.Main) { onResult(results) }
+            val result = search(query)
+            withContext(Dispatchers.Main) { onResult(result) }
         }
     }
 }

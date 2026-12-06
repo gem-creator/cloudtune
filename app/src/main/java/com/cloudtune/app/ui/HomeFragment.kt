@@ -46,23 +46,14 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadSongs() {
-        val queries = listOf("bollywood hits", "pop songs", "hindi songs", "music", "love")
-        tryQueries(queries, 0)
-    }
-
-    private fun tryQueries(queries: List<String>, index: Int) {
-        if (index >= queries.size) {
-            mainHandler.post {
-                binding.tvHomeEmpty.visibility = View.VISIBLE
-                binding.tvHomeEmpty.text = "Could not load songs. Check your internet connection and try again."
-            }
-            return
-        }
-        repository.searchAsync(queries[index]) { results ->
+        repository.trendingAsync { results ->
             if (results.isNotEmpty()) {
                 mainHandler.post { showSongs(results) }
             } else {
-                tryQueries(queries, index + 1)
+                mainHandler.post {
+                    binding.tvHomeEmpty.visibility = View.VISIBLE
+                    binding.tvHomeEmpty.text = "Could not load songs. Check your internet connection."
+                }
             }
         }
     }

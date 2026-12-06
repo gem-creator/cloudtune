@@ -34,21 +34,14 @@ class DiscoverFragment : Fragment() {
     }
 
     private fun load() {
-        val queries = listOf("trending songs", "chill hits", "party songs", "romantic")
-        tryQueries(queries, 0)
-    }
-
-    private fun tryQueries(queries: List<String>, index: Int) {
-        if (index >= queries.size) {
-            mainHandler.post {
-                binding.tvDiscoverEmpty.text = "Could not load recommendations."
-            }
-            return
-        }
-        repository.searchAsync(queries[index]) { results ->
+        repository.trendingAsync { results ->
             if (results.isNotEmpty()) {
                 mainHandler.post { show(results) }
-            } else tryQueries(queries, index + 1)
+            } else {
+                mainHandler.post {
+                    binding.tvDiscoverEmpty.text = "Could not load recommendations."
+                }
+            }
         }
     }
 
