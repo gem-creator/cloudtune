@@ -49,9 +49,9 @@ class DiscoverFragment : Fragment() {
         if (_binding == null) return
         songs = results
         binding.tvDiscoverEmpty.visibility = View.GONE
-        binding.rvKeepListening.adapter = SongsCardAdapter(results.shuffled()) { pos, it ->
+        binding.rvKeepListening.adapter = SongsCardAdapter(results.shuffled(), { pos, it ->
             openPlayerWithQueue(it, results.shuffled(), pos)
-        }, requireContext()
+        }, requireContext())
     }
 
     private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {

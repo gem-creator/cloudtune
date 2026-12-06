@@ -42,9 +42,9 @@ class GenreFragment : Fragment() {
                     binding.tvGenreEmpty.visibility = View.VISIBLE
                 } else {
                     binding.tvGenreEmpty.visibility = View.GONE
-                    binding.rvGenre.adapter = SongsAdapter(results) { pos, it ->
+                    binding.rvGenre.adapter = SongsAdapter(results, { pos, it ->
                         openPlayerWithQueue(it, results, pos)
-                    }, requireContext()
+                    }, requireContext())
                 }
             }
         }

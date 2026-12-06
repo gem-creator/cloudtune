@@ -77,12 +77,12 @@ class SearchFragment : Fragment() {
             mainHandler.post {
                 if (results.isEmpty()) {
                     binding.tvEmpty.visibility = View.VISIBLE
-                    binding.rvResults.adapter = SongsAdapter(emptyList(), { _, _ -> }, requireContext())
+                    binding.rvResults.adapter = SongsAdapter(emptyList(), { _, _: Song -> }, requireContext())
                 } else {
                     binding.tvEmpty.visibility = View.GONE
-                    binding.rvResults.adapter = SongsAdapter(results) { pos, it ->
+                    binding.rvResults.adapter = SongsAdapter(results, { pos, it ->
                         openPlayerWithQueue(it, results, pos)
-                    }, requireContext()
+                    }, requireContext())
                 }
             }
         }

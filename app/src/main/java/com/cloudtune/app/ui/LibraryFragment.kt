@@ -33,9 +33,9 @@ class LibraryFragment : Fragment() {
         if (_binding == null) return
         val songs = downloader.downloadedSongs()
         binding.tvPlaylistCount.text = "${songs.size} playlists"
-        binding.rvDownloads.adapter = SongsAdapter(songs) { pos, it ->
+        binding.rvDownloads.adapter = SongsAdapter(songs, { pos, it ->
             openPlayerWithQueue(it, songs, pos)
-        }, requireContext()
+        }, requireContext())
         binding.tvEmptyDownloads.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
     }
 

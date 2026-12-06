@@ -71,9 +71,9 @@ class HomeFragment : Fragment() {
     }
 
     private fun showIn(recyclerView: androidx.recyclerview.widget.RecyclerView, songs: List<Song>) {
-        recyclerView.adapter = SongsCardAdapter(songs) { pos, it ->
+        recyclerView.adapter = SongsCardAdapter(songs, { pos, it ->
             openPlayerWithQueue(it, songs, pos)
-        }, requireContext()
+        }, requireContext())
         if (recyclerView == binding.rvTrending) trendingSongs = songs
     }
 

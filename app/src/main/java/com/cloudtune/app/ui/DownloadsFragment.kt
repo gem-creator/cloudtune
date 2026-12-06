@@ -29,9 +29,9 @@ class DownloadsFragment : Fragment() {
 
     private fun refresh() {
         val songs = downloader.downloadedSongs()
-        binding.rvDownloads.adapter = SongsAdapter(songs) { pos, it ->
+        binding.rvDownloads.adapter = SongsAdapter(songs, { pos, it ->
             openPlayerWithQueue(it, songs, pos)
-        }, requireContext()
+        }, requireContext())
         binding.tvEmptyDownloads.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
         binding.tvEmptyDownloadsSub.visibility = binding.tvEmptyDownloads.visibility
     }
