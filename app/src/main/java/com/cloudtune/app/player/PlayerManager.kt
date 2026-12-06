@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.os.Build
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.common.AudioAttributes as Media3AudioAttributes
 import androidx.media3.exoplayer.ExoPlayer
 import com.cloudtune.app.model.Song
 import java.util.concurrent.CopyOnWriteArrayList
@@ -16,9 +17,9 @@ class PlayerManager private constructor(private val context: Context) {
     private val player: ExoPlayer by lazy {
         ExoPlayer.Builder(appContext).build().apply {
             setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                Media3AudioAttributes.Builder()
+                    .setContentType(Media3AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(Media3AudioAttributes.USAGE_MEDIA)
                     .build(),
                 false
             )
