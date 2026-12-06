@@ -1,27 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#7B61FF</color>
-    <color name="colorPrimaryDark">#5B48D8</color>
-    <color name="colorAccent">#00E5FF</color>
+    <color name="colorPrimary">#7FD1D0</color>
+    <color name="colorPrimaryDark">#2E6B6B</color>
+    <color name="colorAccent">#7FD1D0</color>
 
-    <color name="bg_surface">#0A0A0B</color>
-    <color name="bg_surface_elevated">#141417</color>
-    <color name="bg_card">#1B1B1F</color>
-    <color name="bg_gradient_start">#121214</color>
-    <color name="bg_gradient_end">#0A0A0B</color>
+    <!-- Airbeats-style dark teal/navy palette -->
+    <color name="bg_surface">#07141B</color>
+    <color name="bg_surface_elevated">#0C1E26</color>
+    <color name="bg_card">#112A33</color>
+    <color name="bg_card_glass">#16333C</color>
+    <color name="bg_gradient_start">#06131A</color>
+    <color name="bg_gradient_mid">#0B2430</color>
+    <color name="bg_gradient_end">#041015</color>
 
     <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#B0B0B8</color>
-    <color name="text_hint">#6E6E76</color>
-    <color name="text_on_accent">#000000</color>
+    <color name="text_secondary">#A8B5B8</color>
+    <color name="text_hint">#71868C</color>
+    <color name="text_on_accent">#041015</color>
 
-    <color name="accent_purple">#7B61FF</color>
-    <color name="accent_cyan">#00E5FF</color>
-    <color name="accent_pink">#FF4D94</color>
-    <color name="accent_green">#00C853</color>
+    <color name="accent_teal">#7FD1D0</color>
+    <color name="accent_cyan">#5BC8C8</color>
+    <color name="accent_purple">#8E24AA</color>
+    <color name="accent_green">#43A047</color>
+    <color name="accent_orange">#FF9800</color>
+    <color name="accent_salmon">#FF8A80</color>
 
-    <color name="divider">#2A2A2E</color>
-    <color name="playing_state">#00E5FF</color>
+    <color name="divider">#22424C</color>
+    <color name="chip_bg">#193039</color>
+    <color name="chip_active">#7FD1D0</color>
 
     <color name="transparent">#00000000</color>
     <color name="overlay_dim">#80000000</color>

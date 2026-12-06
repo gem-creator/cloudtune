@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="center"
+            android:background="@drawable/header_card"
+            android:text="About"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingTop="40dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <FrameLayout
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:background="@drawable/circle_dark">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_headset"
+                    app:tint="@color/text_secondary" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="CloudTune"
+                android:textColor="@color/accent_teal"
+                android:textSize="38sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/chip_bg" android:text="1.0.0" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:layout_marginStart="8dp" android:background="@drawable/chip_bg" android:text="ANDROID 7+" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Stream & download free music"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <!-- Social row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/glass_card">
+
+                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_globe" android:contentDescription="Web" app:tint="@color/text_on_accent" />
+                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_library" android:contentDescription="GitHub" app:tint="@color/text_on_accent" />
+                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_heart" android:contentDescription="Heart" app:tint="@color/text_on_accent" />
+                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_user" android:contentDescription="Creator" app:tint="@color/text_on_accent" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="36dp"
+                android:text="Made with ♥ for music lovers"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:text="Powered by JioSaavn · Built in GitHub Actions"
+                android:textColor="@color/text_hint"
+                android:textSize="13sp"
+                android:gravity="center" />
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

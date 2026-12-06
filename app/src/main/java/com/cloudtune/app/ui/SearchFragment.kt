@@ -21,7 +21,7 @@ class SearchFragment : Fragment() {
     private val binding get() = _binding!!
     private val repository by lazy { MusicRepository(requireContext()) }
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var currentAdapter: SongsAdapter? = null
+    private val recent = mutableListOf("chubina", "bollywood hits", "lofi chill", "habibi", "romantic songs")
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -33,12 +33,11 @@ class SearchFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.tilSearch.setEndIconOnClickListener {
-            performSearch(binding.etSearch.text?.toString() ?: "")
-        }
+        binding.tvEmpty.visibility = View.GONE
+        showRecent()
 
         binding.etSearch.setOnEditorActionListener(TextView.OnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
                 performSearch(binding.etSearch.text?.toString() ?: "")
                 true
             } else {
@@ -49,24 +48,40 @@ class SearchFragment : Fragment() {
         binding.etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                binding.tvEmpty.visibility = View.GONE
+                if (s.isNullOrBlank()) showRecent()
             }
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        currentAdapter = SongsAdapter(emptyList(), { song -> openPlayer(song) }, requireContext())
-        binding.rvResults.adapter = currentAdapter
+        binding.tvClear.setOnClickListener {
+            recent.clear()
+            showRecent()
+        }
+    }
+
+    private fun showRecent() {
+        if (_binding == null) return
+        binding.tvSection.text = "Recent Searches"
+        binding.rvResults.adapter = RecentSearchAdapter(recent) { query ->
+            binding.etSearch.setText(query)
+            performSearch(query)
+        }
     }
 
     private fun performSearch(query: String) {
         if (query.isBlank()) return
-        binding.tvEmpty.visibility = View.GONE
+        if (!recent.contains(query)) recent.add(0, query)
+        binding.tvSection.text = "Results for \"$query\""
 
         repository.searchAsync(query) { results ->
             mainHandler.post {
-                binding.tvEmpty.visibility = if (results.isEmpty()) View.VISIBLE else View.GONE
-                currentAdapter = SongsAdapter(results, { song -> openPlayer(song) }, requireContext())
-                binding.rvResults.adapter = currentAdapter
+                if (results.isEmpty()) {
+                    binding.tvEmpty.visibility = View.VISIBLE
+                    binding.rvResults.adapter = SongsAdapter(emptyList(), { }, requireContext())
+                } else {
+                    binding.tvEmpty.visibility = View.GONE
+                    binding.rvResults.adapter = SongsAdapter(results, { openPlayer(it) }, requireContext())
+                }
             }
         }
     }

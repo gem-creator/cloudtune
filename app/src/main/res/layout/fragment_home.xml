@@ -5,92 +5,246 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:scrollbars="none">
+    android:scrollbars="none"
+    android:clipToPadding="false"
+    android:paddingBottom="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="28dp">
 
-        <TextView
-            android:id="@+id/tv_welcome"
+        <!-- Top bar -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/home_header"
-            android:textColor="@color/text_primary"
-            android:textSize="30sp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageButton
+                android:id="@+id/btn_profile"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/circle_purple"
+                android:src="@drawable/ic_user"
+                android:contentDescription="Profile"
+                app:tint="@color/text_primary" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/btn_notifications"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/circle_dark"
+                android:src="@drawable/ic_bell"
+                android:contentDescription="Notifications"
+                app:tint="@color/text_primary" />
+
+            <ImageButton
+                android:id="@+id/btn_queue"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/circle_dark"
+                android:src="@drawable/ic_list"
+                android:contentDescription="Queue"
+                app:tint="@color/text_primary" />
+
+            <ImageButton
+                android:id="@+id/btn_history"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/circle_dark"
+                android:src="@drawable/ic_history"
+                android:contentDescription="History"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Greeting -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hi, UNKNOWN"
+                android:textColor="@color/text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/circle_teal" />
+        </LinearLayout>
+
+        <!-- Infinite Radio card -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/radio_card"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_library"
+                    app:tint="@color/accent_teal" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Infinite Radio"
+                    android:textColor="@color/accent_teal"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_radio_welcome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome back,"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Continuous radio tuned to your favorites"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                app:layout_constraintTop_toBottomOf="@+id/tv_radio_welcome"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="4dp" />
+
+            <ImageButton
+                android:id="@+id/btn_radio_play"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:background="@drawable/circle_teal"
+                android:src="@drawable/ic_play"
+                android:contentDescription="Play radio"
+                app:tint="@color/text_on_accent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Quick action chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="22dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginEnd="8dp" android:background="@drawable/chip_bg" android:text="History" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginEnd="8dp" android:background="@drawable/chip_bg" android:text="Stats" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginEnd="8dp" android:background="@drawable/chip_bg" android:text="Liked" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:background="@drawable/chip_bg" android:text="Downloaded" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Genre chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:layout_marginEnd="10dp" android:background="@drawable/chip_bg" android:text="Pop" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:layout_marginEnd="10dp" android:background="@drawable/chip_bg" android:text="Rock" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:layout_marginEnd="10dp" android:background="@drawable/chip_bg" android:text="Hip-Hop" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:layout_marginEnd="10dp" android:background="@drawable/chip_bg" android:text="Chill" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:layout_marginEnd="10dp" android:background="@drawable/chip_bg" android:text="Electronic" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="40dp" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:background="@drawable/chip_bg" android:text="Indie" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Quick picks -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quick picks"
+            android:textColor="@color/accent_teal"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:letterSpacing="0.02" />
+            android:layout_marginTop="28dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_quick_picks"
+            android:layout_width="match_parent"
+            android:layout_height="270dp"
+            android:layout_marginTop="12dp"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_song_card" />
+
+        <!-- Discover new gems -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Discover new gems"
+            android:textColor="@color/accent_teal"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_discover"
+            android:layout_width="match_parent"
+            android:layout_height="270dp"
+            android:layout_marginTop="12dp"
+            android:nestedScrollingEnabled="false"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_song_card" />
 
         <TextView
+            android:id="@+id/tv_home_empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/home_subheader"
+            android:text="Loading songs…"
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
-            android:layout_marginTop="4dp" />
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="24dp" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1px"
-            android:background="@color/divider"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="16dp" />
-
-        <!-- Category chips -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_categories"
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:nestedScrollingEnabled="false"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:spanCount="1"
-            tools:itemCount="3"
-            tools:listitem="@layout/item_category" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/section_hits"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="8dp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_hits"
-            android:layout_width="match_parent"
-            android:layout_height="260dp"
-            android:nestedScrollingEnabled="false"
-            android:orientation="horizontal"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="6"
-            tools:listitem="@layout/item_song_card" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/section_recommended"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="8dp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_recommended"
-            android:layout_width="match_parent"
-            android:layout_height="260dp"
-            android:nestedScrollingEnabled="false"
-            android:orientation="horizontal"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="6"
-            tools:listitem="@layout/item_song_card" />
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="100dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
