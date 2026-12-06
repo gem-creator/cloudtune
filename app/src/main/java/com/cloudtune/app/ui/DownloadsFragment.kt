@@ -29,15 +29,16 @@ class DownloadsFragment : Fragment() {
 
     private fun refresh() {
         val songs = downloader.downloadedSongs()
-        binding.rvDownloads.adapter = SongsAdapter(songs, { song -> openPlayer(song) }, requireContext())
+        binding.rvDownloads.adapter = SongsAdapter(songs) { pos, it ->
+            openPlayerWithQueue(it, songs, pos)
+        }, requireContext()
         binding.tvEmptyDownloads.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
         binding.tvEmptyDownloadsSub.visibility = binding.tvEmptyDownloads.visibility
     }
 
-    private fun openPlayer(song: Song) {
-        val fragment = PlayerFragment.newInstance(song)
+    private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song, allSongs, clickedPos))
             .addToBackStack(null)
             .commit()
     }

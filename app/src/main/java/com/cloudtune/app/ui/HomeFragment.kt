@@ -33,10 +33,12 @@ class HomeFragment : Fragment() {
         binding.tvHomeEmpty.text = "Loading songs…"
 
         binding.btnRadioPlay.setOnClickListener {
-            if (trendingSongs.isNotEmpty()) openPlayer(trendingSongs.random())
+            if (trendingSongs.isNotEmpty()) {
+                val idx = (Math.random() * trendingSongs.size).toInt().coerceIn(0, trendingSongs.size - 1)
+                openPlayerWithQueue(trendingSongs[idx], trendingSongs, idx)
+            }
         }
 
-        // Genre chips -> dedicated genre screen
         binding.chipBollywood.setOnClickListener { openGenre("Bollywood", "bollywood hits") }
         binding.chipHindi.setOnClickListener { openGenre("Hindi", "hindi songs") }
         binding.chipPunjabi.setOnClickListener { openGenre("Punjabi", "punjabi songs") }
@@ -44,7 +46,6 @@ class HomeFragment : Fragment() {
         binding.chipChill.setOnClickListener { openGenre("Chill", "chill songs") }
         binding.chipHiphop.setOnClickListener { openGenre("Hip-Hop", "hip hop songs") }
 
-        // Load all sections with more results
         repository.trendingAsync { results ->
             mainHandler.post {
                 if (results.isNotEmpty()) showIn(binding.rvTrending, results)
@@ -56,7 +57,6 @@ class HomeFragment : Fragment() {
         loadSection("pop party songs", binding.rvPop)
         loadSection("chill lofi songs", binding.rvChill)
 
-        // Hide loading message after a moment
         mainHandler.postDelayed({
             if (_binding != null) binding.tvHomeEmpty.visibility = View.GONE
         }, 3000)
@@ -71,20 +71,22 @@ class HomeFragment : Fragment() {
     }
 
     private fun showIn(recyclerView: androidx.recyclerview.widget.RecyclerView, songs: List<Song>) {
-        recyclerView.adapter = SongsCardAdapter(songs, { openPlayer(it) }, requireContext())
+        recyclerView.adapter = SongsCardAdapter(songs) { pos, it ->
+            openPlayerWithQueue(it, songs, pos)
+        }, requireContext()
         if (recyclerView == binding.rvTrending) trendingSongs = songs
+    }
+
+    private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song, allSongs, clickedPos))
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun openGenre(title: String, query: String) {
         parentFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, GenreFragment.newInstance(title, query))
-            .addToBackStack(null)
-            .commit()
-    }
-
-    private fun openPlayer(song: Song) {
-        parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, PlayerFragment.newInstance(song))
             .addToBackStack(null)
             .commit()
     }

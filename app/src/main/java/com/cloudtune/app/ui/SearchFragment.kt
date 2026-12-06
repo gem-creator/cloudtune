@@ -77,19 +77,20 @@ class SearchFragment : Fragment() {
             mainHandler.post {
                 if (results.isEmpty()) {
                     binding.tvEmpty.visibility = View.VISIBLE
-                    binding.rvResults.adapter = SongsAdapter(emptyList(), { }, requireContext())
+                    binding.rvResults.adapter = SongsAdapter(emptyList(), { _, _ -> }, requireContext())
                 } else {
                     binding.tvEmpty.visibility = View.GONE
-                    binding.rvResults.adapter = SongsAdapter(results, { openPlayer(it) }, requireContext())
+                    binding.rvResults.adapter = SongsAdapter(results) { pos, it ->
+                        openPlayerWithQueue(it, results, pos)
+                    }, requireContext()
                 }
             }
         }
     }
 
-    private fun openPlayer(song: Song) {
-        val fragment = PlayerFragment.newInstance(song)
+    private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song, allSongs, clickedPos))
             .addToBackStack(null)
             .commit()
     }

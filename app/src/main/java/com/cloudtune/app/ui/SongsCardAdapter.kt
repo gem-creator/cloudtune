@@ -12,7 +12,7 @@ import com.cloudtune.app.utils.ImageLoader
 
 class SongsCardAdapter(
     private val songs: List<Song>,
-    private val onSongClick: (Song) -> Unit,
+    private val onSongClick: (Int, Song) -> Unit,
     private val context: Context
 ) : RecyclerView.Adapter<SongsCardAdapter.ViewHolder>() {
 
@@ -33,8 +33,8 @@ class SongsCardAdapter(
         b.tvSubtitle.text = "${song.artists} • ${mins / 60}:${String.format("%02d", mins % 60)}"
         ImageLoader.load(song.imageUrl, b.ivArt, R.drawable.ic_cover_placeholder)
 
-        b.root.setOnClickListener { onSongClick(song) }
-        b.btnCardPlay.setOnClickListener { onSongClick(song) }
+        b.root.setOnClickListener { onSongClick(position, song) }
+        b.btnCardPlay.setOnClickListener { onSongClick(position, song) }
     }
 
     override fun getItemCount(): Int = songs.size

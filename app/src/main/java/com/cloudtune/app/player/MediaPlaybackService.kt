@@ -25,8 +25,20 @@ class MediaPlaybackService : Service() {
         when (intent?.action) {
             ACTION_PLAY_PAUSE -> {
                 if (player.isPlaying()) player.pause() else player.resume()
+                updateNotification()
             }
-            ACTION_STOP -> stopSelf()
+            ACTION_NEXT -> {
+                player.next()
+                updateNotification()
+            }
+            ACTION_PREV -> {
+                player.previous()
+                updateNotification()
+            }
+            ACTION_STOP -> {
+                player.pause()
+                stopSelf()
+            }
         }
         startForeground(NOTIFICATION_ID, buildNotification())
         return START_NOT_STICKY
@@ -40,20 +52,35 @@ class MediaPlaybackService : Service() {
         stopForeground(true)
     }
 
+    private fun updateNotification() {
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        manager.notify(NOTIFICATION_ID, buildNotification())
+    }
+
     private fun buildNotification(): Notification {
         val playPending = PendingIntent.getService(
-            this, 0,
+            this, 100,
             Intent(this, MediaPlaybackService::class.java).setAction(ACTION_PLAY_PAUSE),
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val nextPending = PendingIntent.getService(
+            this, 101,
+            Intent(this, MediaPlaybackService::class.java).setAction(ACTION_NEXT),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val prevPending = PendingIntent.getService(
+            this, 102,
+            Intent(this, MediaPlaybackService::class.java).setAction(ACTION_PREV),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val stopPending = PendingIntent.getService(
-            this, 0,
+            this, 103,
             Intent(this, MediaPlaybackService::class.java).setAction(ACTION_STOP),
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val openPending = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -71,9 +98,20 @@ class MediaPlaybackService : Service() {
             .setContentIntent(openPending)
             .addAction(
                 NotificationCompat.Action(
+                    R.drawable.ic_prev,
+                    "Prev", prevPending
+                )
+            )
+            .addAction(
+                NotificationCompat.Action(
                     R.drawable.ic_play,
-                    if (player.isPlaying()) "Pause" else "Play",
-                    playPending
+                    if (player.isPlaying()) "Pause" else "Play", playPending
+                )
+            )
+            .addAction(
+                NotificationCompat.Action(
+                    R.drawable.ic_next,
+                    "Next", nextPending
                 )
             )
             .addAction(NotificationCompat.Action(R.drawable.ic_delete, "Stop", stopPending))
@@ -87,6 +125,8 @@ class MediaPlaybackService : Service() {
         private const val CHANNEL_ID = "cloudtune_playback"
 
         const val ACTION_PLAY_PAUSE = "com.cloudtune.app.action.PLAY_PAUSE"
+        const val ACTION_NEXT = "com.cloudtune.app.action.NEXT"
+        const val ACTION_PREV = "com.cloudtune.app.action.PREV"
         const val ACTION_STOP = "com.cloudtune.app.action.STOP"
     }
 }

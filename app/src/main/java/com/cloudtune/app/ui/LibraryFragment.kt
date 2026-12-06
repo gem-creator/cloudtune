@@ -33,14 +33,15 @@ class LibraryFragment : Fragment() {
         if (_binding == null) return
         val songs = downloader.downloadedSongs()
         binding.tvPlaylistCount.text = "${songs.size} playlists"
-        binding.rvDownloads.adapter = SongsAdapter(songs, { openPlayer(it) }, requireContext())
+        binding.rvDownloads.adapter = SongsAdapter(songs) { pos, it ->
+            openPlayerWithQueue(it, songs, pos)
+        }, requireContext()
         binding.tvEmptyDownloads.visibility = if (songs.isEmpty()) View.VISIBLE else View.GONE
     }
 
-    private fun openPlayer(song: Song) {
-        val fragment = PlayerFragment.newInstance(song)
+    private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song, allSongs, clickedPos))
             .addToBackStack(null)
             .commit()
     }

@@ -1,6 +1,7 @@
 package com.cloudtune.app.player
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Build
@@ -9,10 +10,10 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.cloudtune.app.model.Song
+import java.util.concurrent.CopyOnWriteArrayList
 
 class PlayerManager private constructor(private val context: Context) {
     private val appContext = context.applicationContext
-
     private val player: ExoPlayer by lazy {
         ExoPlayer.Builder(appContext).build().apply {
             setAudioAttributes(
@@ -26,6 +27,12 @@ class PlayerManager private constructor(private val context: Context) {
                 override fun onPlaybackStateChanged(state: Int) {
                     onStateChange?.invoke(state)
                 }
+                override fun onPlaybackParametersChanged(parameters: androidx.media3.common.PlaybackParameters) {
+                    // no-op
+                }
+                override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    onStateChange?.invoke(if (isPlaying) Player.STATE_READY else Player.STATE_READY)
+                }
             })
         }
     }
@@ -33,6 +40,18 @@ class PlayerManager private constructor(private val context: Context) {
     var onStateChange: ((Int) -> Unit)? = null
     var currentSong: Song? = null
     var onError: ((String) -> Unit)? = null
+    val queue: CopyOnWriteArrayList<Song> = CopyOnWriteArrayList()
+    var currentIndex: Int = -1
+
+    fun setQueue(songs: List<Song>, startIndex: Int = 0) {
+        queue.clear()
+        queue.addAll(songs)
+        currentIndex = startIndex.coerceIn(0, queue.size - 1)
+        if (queue.isNotEmpty()) {
+            currentSong = queue[currentIndex]
+            play(currentSong!!)
+        }
+    }
 
     fun play(song: Song) {
         currentSong = song
@@ -49,6 +68,10 @@ class PlayerManager private constructor(private val context: Context) {
         player.prepare()
         player.play()
         requestAudioFocus()
+    }
+
+    fun playCurrent() {
+        currentSong?.let { play(it) }
     }
 
     fun pause() {
@@ -74,6 +97,20 @@ class PlayerManager private constructor(private val context: Context) {
         abandonAudioFocus()
     }
 
+    fun next() {
+        if (queue.isEmpty()) return
+        currentIndex = (currentIndex + 1) % queue.size
+        currentSong = queue[currentIndex]
+        play(currentSong!!)
+    }
+
+    fun previous() {
+        if (queue.isEmpty()) return
+        currentIndex = (currentIndex - 1 + queue.size) % queue.size
+        currentSong = queue[currentIndex]
+        play(currentSong!!)
+    }
+
     private fun requestAudioFocus() {
         val am = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -97,9 +134,7 @@ class PlayerManager private constructor(private val context: Context) {
     }
 
     companion object {
-        @Volatile
-        private var instance: PlayerManager? = null
-
+        @Volatile private var instance: PlayerManager? = null
         fun get(context: Context): PlayerManager {
             return instance ?: synchronized(this) {
                 instance ?: PlayerManager(context).also { instance = it }

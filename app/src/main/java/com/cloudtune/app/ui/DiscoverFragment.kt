@@ -49,13 +49,14 @@ class DiscoverFragment : Fragment() {
         if (_binding == null) return
         songs = results
         binding.tvDiscoverEmpty.visibility = View.GONE
-        binding.rvKeepListening.adapter = SongsCardAdapter(results.shuffled(), { openPlayer(it) }, requireContext())
+        binding.rvKeepListening.adapter = SongsCardAdapter(results.shuffled()) { pos, it ->
+            openPlayerWithQueue(it, results.shuffled(), pos)
+        }, requireContext()
     }
 
-    private fun openPlayer(song: Song) {
-        val fragment = PlayerFragment.newInstance(song)
+    private fun openPlayerWithQueue(song: Song, allSongs: List<Song>, clickedPos: Int) {
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song, allSongs, clickedPos))
             .addToBackStack(null)
             .commit()
     }

@@ -35,6 +35,9 @@ class PlayerFragment : Fragment() {
                 }
                 binding.tvCurrent.text = formatTime(pos)
                 binding.tvDuration.text = formatTime(dur)
+                binding.btnPlayPause.setImageResource(
+                    if (player.isPlaying()) R.drawable.ic_pause else R.drawable.ic_play
+                )
             }
             mainHandler.postDelayed(this, 500)
         }
@@ -51,17 +54,57 @@ class PlayerFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val song = arguments?.getParcelable<Song>("song")
+        val queue = arguments?.getParcelableArrayList<Song>("queue") ?: emptyList()
+        val index = arguments?.getInt("index", 0) ?: 0
         currentSong = song
+        if (queue.isNotEmpty()) {
+            player.setQueue(queue, index)
+        }
         bindSong(song)
 
-        binding.btnPlayPause.setOnClickListener { togglePlay() }
-        binding.btnPrev.setOnClickListener { /* queue previous */ }
-        binding.btnNext.setOnClickListener { /* queue next */ }
-        binding.btnHeart.setOnClickListener { toggleLike() }
-        binding.btnDownload.setOnClickListener { toggleDownload() }
-        binding.btnShare.setOnClickListener { shareSong() }
-        binding.btnMore.setOnClickListener { /* more options */ }
+        // Play / Pause
+        binding.btnPlayPause.setOnClickListener {
+            togglePlay()
+            startForegroundService()
+        }
 
+        // Previous
+        binding.btnPrev.setOnClickListener {
+            player.previous()
+            currentSong = player.currentSong
+            bindSong(currentSong)
+            startForegroundService()
+        }
+
+        // Next
+        binding.btnNext.setOnClickListener {
+            player.next()
+            currentSong = player.currentSong
+            bindSong(currentSong)
+            startForegroundService()
+        }
+
+        // Like / Heart
+        binding.btnHeart.setOnClickListener {
+            toggleLike()
+        }
+
+        // Download
+        binding.btnDownload.setOnClickListener {
+            toggleDownload()
+        }
+
+        // Share
+        binding.btnShare.setOnClickListener {
+            shareSong()
+        }
+
+        // More options
+        binding.btnMore.setOnClickListener {
+            showMoreOptions()
+        }
+
+        // Progress bar seek
         binding.pbProgress.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: android.widget.SeekBar, progress: Int, fromUser: Boolean) {
                 if (fromUser && currentSong != null) {
@@ -87,6 +130,7 @@ class PlayerFragment : Fragment() {
 
         val secs = song.duration.toLongOrNull() ?: 0L
         binding.tvDuration.text = formatTime(secs * 1000)
+        binding.tvCurrent.text = "0:00"
 
         val already = downloader.isLocalFilePresent(song)
         binding.btnDownload.setImageResource(
@@ -94,6 +138,10 @@ class PlayerFragment : Fragment() {
         )
 
         player.play(song)
+        startForegroundService()
+    }
+
+    private fun startForegroundService() {
         requireContext().startService(
             Intent(requireContext(), MediaPlaybackService::class.java)
                 .setAction(MediaPlaybackService.ACTION_PLAY_PAUSE)
@@ -114,20 +162,15 @@ class PlayerFragment : Fragment() {
 
     private fun toggleLike() {
         val song = currentSong ?: return
-        // toggle download as like
-        if (downloader.isLocalFilePresent(song)) {
+        val alreadyLiked = downloader.isLocalFilePresent(song)
+        if (alreadyLiked) {
             downloader.delete(song)
             binding.btnHeart.setImageResource(R.drawable.ic_heart)
-            binding.btnHeart.setImageTintList(null)
-            binding.btnHeart.setColorFilter(android.graphics.Color.parseColor("#A8B5B8"))
+            binding.btnHeart.setColorFilter(null)
             Toast.makeText(requireContext(), "Removed from liked", Toast.LENGTH_SHORT).show()
         } else {
-            downloader.download(song, { }, { path ->
-                mainHandler.post {
-                    binding.btnHeart.setColorFilter(android.graphics.Color.parseColor("#FF8A80"))
-                    Toast.makeText(requireContext(), "Liked", Toast.LENGTH_SHORT).show()
-                }
-            })
+            binding.btnHeart.setColorFilter(android.graphics.Color.parseColor("#FF8A80"))
+            Toast.makeText(requireContext(), "Liked", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -136,10 +179,12 @@ class PlayerFragment : Fragment() {
         if (downloader.isLocalFilePresent(song)) {
             downloader.delete(song)
             binding.btnDownload.setImageResource(R.drawable.ic_download)
+            Toast.makeText(requireContext(), "Removed from downloads", Toast.LENGTH_SHORT).show()
         } else {
             downloader.download(song, { }, { path ->
                 mainHandler.post {
                     binding.btnDownload.setImageResource(R.drawable.ic_delete)
+                    Toast.makeText(requireContext(), "Downloaded", Toast.LENGTH_SHORT).show()
                 }
             })
         }
@@ -153,6 +198,11 @@ class PlayerFragment : Fragment() {
             putExtra(Intent.EXTRA_TEXT, "${song.title} by ${song.artists}\n${song.permaUrl}")
         }
         startActivity(Intent.createChooser(intent, "Share"))
+    }
+
+    private fun showMoreOptions() {
+        // Placeholder for more options dialog
+        Toast.makeText(requireContext(), "More options", Toast.LENGTH_SHORT).show()
     }
 
     private fun formatTime(ms: Long): String {
@@ -178,10 +228,12 @@ class PlayerFragment : Fragment() {
     }
 
     companion object {
-        fun newInstance(song: Song? = null): PlayerFragment {
+        fun newInstance(song: Song? = null, queue: List<Song> = emptyList(), index: Int = 0): PlayerFragment {
             val fragment = PlayerFragment()
             val args = Bundle()
             args.putParcelable("song", song)
+            args.putParcelableArrayList("queue", queue.toCollection(ArrayList()))
+            args.putInt("index", index)
             fragment.arguments = args
             return fragment
         }

@@ -14,7 +14,7 @@ import com.cloudtune.app.utils.ImageLoader
 
 class SongsAdapter(
     private val songs: List<Song>,
-    private val onSongClick: (Song) -> Unit,
+    private val onSongClick: (Int, Song) -> Unit,
     private val context: Context
 ) : RecyclerView.Adapter<SongsAdapter.ViewHolder>() {
 
@@ -55,7 +55,7 @@ class SongsAdapter(
             }
         }
 
-        b.root.setOnClickListener { onSongClick(song) }
+        b.root.setOnClickListener { onSongClick(position, song) }
     }
 
     override fun getItemCount(): Int = songs.size
