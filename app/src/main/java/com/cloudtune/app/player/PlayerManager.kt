@@ -16,13 +16,7 @@ class PlayerManager private constructor(private val context: Context) {
     private val appContext = context.applicationContext
     private val player: ExoPlayer by lazy {
         ExoPlayer.Builder(appContext).build().apply {
-            setAudioAttributes(
-                Media3AudioAttributes.Builder()
-                    .setContentType(Media3AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .setUsage(Media3AudioAttributes.USAGE_MEDIA)
-                    .build(),
-                false
-            )
+            setAudioAttributes(Media3AudioAttributes.Builder().build(), false)
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(state: Int) {
                     onStateChange?.invoke(state)
