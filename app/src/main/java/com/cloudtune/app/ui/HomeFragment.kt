@@ -44,17 +44,17 @@ class HomeFragment : Fragment() {
         binding.chipChill.setOnClickListener { openGenre("Chill", "chill songs") }
         binding.chipHiphop.setOnClickListener { openGenre("Hip-Hop", "hip hop songs") }
 
-        // Load all sections
+        // Load all sections with more results
         repository.trendingAsync { results ->
             mainHandler.post {
                 if (results.isNotEmpty()) showIn(binding.rvTrending, results)
             }
         }
         loadSection("bollywood hits", binding.rvBollywood)
-        loadSection("hindi songs", binding.rvHindi)
-        loadSection("punjabi songs", binding.rvPunjabi)
-        loadSection("pop songs", binding.rvPop)
-        loadSection("chill songs", binding.rvChill)
+        loadSection("hindi romantic songs", binding.rvHindi)
+        loadSection("punjabi songs phonk", binding.rvPunjabi)
+        loadSection("pop party songs", binding.rvPop)
+        loadSection("chill lofi songs", binding.rvChill)
 
         // Hide loading message after a moment
         mainHandler.postDelayed({

@@ -18,6 +18,17 @@ class AboutFragment : Fragment() {
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Developer info
+        binding.tvDevName.text = "CloudTune Creator"
+        binding.tvDevRole.text = "Lead Developer"
+        binding.tvDevBio.text = "Building free music streaming apps for Android. CloudTune streams millions of songs via JioSaavn with offline downloads."
+        binding.tvCommits.text = "3904 Commits"
+        binding.tvRepos.text = "181 Repos"
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

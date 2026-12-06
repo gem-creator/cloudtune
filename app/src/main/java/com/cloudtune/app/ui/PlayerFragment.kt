@@ -7,6 +7,7 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.cloudtune.app.R
 import com.cloudtune.app.databinding.FragmentPlayerBinding
@@ -26,15 +27,16 @@ class PlayerFragment : Fragment() {
 
     private val updateRunnable = object : Runnable {
         override fun run() {
-            if (_binding != null) {
+            if (_binding != null && currentSong != null) {
                 val pos = player.currentPosition()
                 val dur = player.duration()
                 if (dur > 0) {
                     binding.pbProgress.progress = ((pos * 1000) / dur).coerceIn(0, 1000).toInt()
-                    binding.tvCurrent.text = formatTime(pos)
                 }
+                binding.tvCurrent.text = formatTime(pos)
+                binding.tvDuration.text = formatTime(dur)
             }
-            mainHandler.postDelayed(this, 1000)
+            mainHandler.postDelayed(this, 500)
         }
     }
 
@@ -53,8 +55,22 @@ class PlayerFragment : Fragment() {
         bindSong(song)
 
         binding.btnPlayPause.setOnClickListener { togglePlay() }
+        binding.btnPrev.setOnClickListener { /* queue previous */ }
+        binding.btnNext.setOnClickListener { /* queue next */ }
+        binding.btnHeart.setOnClickListener { toggleLike() }
         binding.btnDownload.setOnClickListener { toggleDownload() }
         binding.btnShare.setOnClickListener { shareSong() }
+        binding.btnMore.setOnClickListener { /* more options */ }
+
+        binding.pbProgress.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: android.widget.SeekBar, progress: Int, fromUser: Boolean) {
+                if (fromUser && currentSong != null) {
+                    player.seekTo((progress * player.duration() / 1000).coerceAtLeast(0))
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: android.widget.SeekBar) {}
+            override fun onStopTrackingTouch(seekBar: android.widget.SeekBar) {}
+        })
 
         player.onStateChange = { mainHandler.post { updatePlayButton() } }
         updatePlayButton()
@@ -66,13 +82,15 @@ class PlayerFragment : Fragment() {
         binding.tvTitle.text = song.title
         binding.tvArtist.text = song.artists
         binding.tvAlbum.text = song.album
+
         ImageLoader.load(song.imageUrl, binding.ivArt, R.drawable.ic_cover_placeholder)
 
-        val seconds = song.duration.toLongOrNull() ?: 0L
-        binding.tvDuration.text = formatTime(seconds * 1000)
+        val secs = song.duration.toLongOrNull() ?: 0L
+        binding.tvDuration.text = formatTime(secs * 1000)
 
+        val already = downloader.isLocalFilePresent(song)
         binding.btnDownload.setImageResource(
-            if (downloader.isLocalFilePresent(song)) R.drawable.ic_delete else R.drawable.ic_download
+            if (already) R.drawable.ic_delete else R.drawable.ic_download
         )
 
         player.play(song)
@@ -92,7 +110,25 @@ class PlayerFragment : Fragment() {
         binding.btnPlayPause.setImageResource(
             if (player.isPlaying()) R.drawable.ic_pause else R.drawable.ic_play
         )
-        binding.tvStatus.text = if (player.isPlaying()) "Streaming from JioSaavn" else "Paused"
+    }
+
+    private fun toggleLike() {
+        val song = currentSong ?: return
+        // toggle download as like
+        if (downloader.isLocalFilePresent(song)) {
+            downloader.delete(song)
+            binding.btnHeart.setImageResource(R.drawable.ic_heart)
+            binding.btnHeart.setImageTintList(null)
+            binding.btnHeart.setColorFilter(android.graphics.Color.parseColor("#A8B5B8"))
+            Toast.makeText(requireContext(), "Removed from liked", Toast.LENGTH_SHORT).show()
+        } else {
+            downloader.download(song, { }, { path ->
+                mainHandler.post {
+                    binding.btnHeart.setColorFilter(android.graphics.Color.parseColor("#FF8A80"))
+                    Toast.makeText(requireContext(), "Liked", Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
     }
 
     private fun toggleDownload() {
@@ -103,7 +139,7 @@ class PlayerFragment : Fragment() {
         } else {
             downloader.download(song, { }, { path ->
                 mainHandler.post {
-                    if (path != null) binding.btnDownload.setImageResource(R.drawable.ic_delete)
+                    binding.btnDownload.setImageResource(R.drawable.ic_delete)
                 }
             })
         }

@@ -68,7 +68,7 @@ object JioSaavnApi {
         try {
             val encoded = URLEncoder.encode(query, "UTF-8")
             val request = Request.Builder()
-                .url("$BASE_URL?__call=search.getResults&_format=json&_marker=0&cc=in&p=1&n=30&q=$encoded")
+                .url("$BASE_URL?__call=search.getResults&_format=json&_marker=0&cc=in&p=1&n=50&q=$encoded")
                 .headers(headers).build()
             val body = client.newCall(request).execute().body?.string() ?: ""
             val json = JSONObject(body)

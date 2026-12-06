@@ -11,9 +11,10 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Header -->
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="110dp"
             android:gravity="center"
             android:background="@drawable/header_card"
             android:text="About"
@@ -30,16 +31,16 @@
             android:paddingStart="20dp"
             android:paddingEnd="20dp">
 
+            <!-- App icon -->
             <FrameLayout
-                android:layout_width="130dp"
-                android:layout_height="130dp"
+                android:layout_width="126dp"
+                android:layout_height="126dp"
                 android:background="@drawable/circle_dark">
                 <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_headset"
-                    app:tint="@color/text_secondary" />
+                    android:src="@drawable/ic_launcher_foreground" />
             </FrameLayout>
 
             <TextView
@@ -48,17 +49,19 @@
                 android:layout_marginTop="20dp"
                 android:text="CloudTune"
                 android:textColor="@color/accent_teal"
-                android:textSize="38sp"
+                android:textSize="36sp"
                 android:textStyle="bold" />
 
+            <!-- Version + status chips -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="6dp">
+                android:layout_marginTop="8dp">
 
                 <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/chip_bg" android:text="1.0.0" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
                 <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:layout_marginStart="8dp" android:background="@drawable/chip_bg" android:text="ANDROID 7+" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:layout_marginStart="8dp" android:background="@drawable/chip_active" android:text="NIGHTLY" android:textColor="@color/text_on_accent" android:textSize="13sp" android:textStyle="bold" />
             </LinearLayout>
 
             <TextView
@@ -69,7 +72,7 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="15sp" />
 
-            <!-- Social row -->
+            <!-- Social links row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="70dp"
@@ -80,14 +83,14 @@
 
                 <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_globe" android:contentDescription="Web" app:tint="@color/text_on_accent" />
                 <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_library" android:contentDescription="GitHub" app:tint="@color/text_on_accent" />
-                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_heart" android:contentDescription="Heart" app:tint="@color/text_on_accent" />
+                <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="14dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_heart" android:contentDescription="Like" app:tint="@color/text_on_accent" />
                 <ImageButton android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/circle_teal" android:src="@drawable/ic_user" android:contentDescription="Creator" app:tint="@color/text_on_accent" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="36dp"
+                android:layout_marginTop="34dp"
                 android:text="Made with ♥ for music lovers"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
@@ -98,11 +101,129 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
                 android:text="Powered by JioSaavn · Built in GitHub Actions"
                 android:textColor="@color/text_hint"
                 android:textSize="13sp"
                 android:gravity="center" />
+
+            <!-- Developer info section -->
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="34dp" android:background="@color/divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Developer"
+                    android:textColor="@color/accent_teal"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/glass_card"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="14dp"
+                            android:contentDescription="Developer avatar"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_user"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CoverSmall"
+                            app:tint="@color/accent_teal" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_dev_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Developer Name"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_dev_role"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Lead Developer"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_arrow_right"
+                            app:tint="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/divider" />
+
+                    <TextView
+                        android:id="@+id/tv_dev_bio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="CloudTune creator. Music streaming enthusiast building free, open-source music apps for Android 7+."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="14dp">
+
+                        <TextView android:id="@+id/tv_commits" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="3904 Commits" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_repos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="181 Repos" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Social links -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Social"
+                    android:textColor="@color/accent_teal"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="24dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:layout_marginEnd="8dp" android:background="@drawable/chip_bg" android:text="GitHub" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:layout_marginEnd="8dp" android:background="@drawable/chip_bg" android:text="YouTube" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="34dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/chip_bg" android:text="Twitter" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
         </LinearLayout>
     </LinearLayout>
