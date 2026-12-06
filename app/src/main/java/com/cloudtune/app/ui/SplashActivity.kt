@@ -2,13 +2,13 @@ package com.cloudtune.app.ui
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
-import android.animation.OvershootInterpolator
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
