@@ -4,41 +4,18 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Soft halo ring -->
+    <!-- Cloud shadow -->
     <path
-        android:fillColor="#22333C"
-        android:pathData="M54,12a42,42 0 1,1 0,84a42,42 0 1,1 0,-84zM54,18a36,36 0 1,0 0,72a36,36 0 1,0 0,-72z" />
+        android:fillColor="#1E4A55"
+        android:pathData="M44,34c0,-4.4 3.6,-8 8,-8s8,3.6 8,8v2c0,4.4 -3.6,8 -8,8s-8,-3.6 -8,-8zM52,46c-3.3,0 -6,-2.7 -6,-6v-24c0,-3.3 2.7,-6 6,-6s6,2.7 6,6v24c0,3.3 -2.7,6 -6,6zM62,58c0,-2.2 -1.8,-4 -4,-4s-4,1.8 -4,4v2c0,2.2 1.8,4 4,4s4,-1.8 4,-4zM78,44l-18,-8v16l18,-8z" />
 
-    <!-- Cloud shadow for depth -->
-    <group
-        android:scaleX="3.15"
-        android:scaleY="3.15"
-        android:translateX="16"
-        android:translateY="21">
-        <path
-            android:fillColor="#1E4A55"
-            android:pathData="M19.35,10.04C18.67,6.59 15.64,4 12,4C9.11,4 6.6,5.64 5.35,8.04C2.34,8.36 0,10.91 0,14C0,17.31 2.69,20 6,20H19C21.76,20 24,17.76 24,15C24,12.36 21.95,10.22 19.35,10.04Z" />
-    </group>
+    <!-- Main white cloud -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,34c0,-4.4 3.6,-8 8,-8s8,3.6 8,8v2c0,4.4 -3.6,8 -8,8s-8,-3.6 -8,-8zM52,46c-3.3,0 -6,-2.7 -6,-6v-24c0,-3.3 2.7,-6 6,-6s6,2.7 6,6v24c0,3.3 -2.7,6 -6,6zM62,58c0,-2.2 -1.8,-4 -4,-4s-4,1.8 -4,4v2c0,2.2 1.8,4 4,4s4,-1.8 4,-4zM78,44l-18,-8v16l18,-8z" />
 
-    <!-- Main cloud -->
-    <group
-        android:scaleX="3.15"
-        android:scaleY="3.15"
-        android:translateX="16"
-        android:translateY="16">
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M19.35,10.04C18.67,6.59 15.64,4 12,4C9.11,4 6.6,5.64 5.35,8.04C2.34,8.36 0,10.91 0,14C0,17.31 2.69,20 6,20H19C21.76,20 24,17.76 24,15C24,12.36 21.95,10.22 19.35,10.04Z" />
-    </group>
-
-    <!-- Music note inside the cloud -->
-    <group
-        android:scaleX="1.8"
-        android:scaleY="1.8"
-        android:translateX="36"
-        android:translateY="38">
-        <path
-            android:fillColor="#2E7D84"
-            android:pathData="M12,3V13.55C11.41,13.21 10.73,13 10,13C7.79,13 6,14.79 6,17C6,19.21 7.79,21 10,21C12.21,21 14,19.21 14,17V7H18V3H12Z" />
-    </group>
+    <!-- Music note inside cloud -->
+    <path
+        android:fillColor="#2E7D84"
+        android:pathData="M48,38v12c-0.8,0 -1.6,-0.3 -2.2,-0.9 -1.2,-1.2 -1.2,-3.1 0,-4.3v-6.8zM54,34c-2.2,0 -4,1.8 -4,4s1.8,4 4,4 4,-1.8 4,-4 -1.8,-4 -4,-4z" />
 </vector>
