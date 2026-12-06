@@ -1,6 +1,5 @@
 package com.cloudtune.app.ui
 
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -12,14 +11,13 @@ import com.cloudtune.app.R
 import com.cloudtune.app.databinding.FragmentHomeBinding
 import com.cloudtune.app.model.Song
 import com.cloudtune.app.network.MusicRepository
-import com.cloudtune.app.player.MediaPlaybackService
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val repository by lazy { MusicRepository(requireContext()) }
     private val mainHandler = Handler(Looper.getMainLooper())
-    private var allSongs: List<Song> = emptyList()
+    private var trendingSongs: List<Song> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -35,43 +33,58 @@ class HomeFragment : Fragment() {
         binding.tvHomeEmpty.text = "Loading songs…"
 
         binding.btnRadioPlay.setOnClickListener {
-            if (allSongs.isNotEmpty()) {
-                openPlayer(allSongs.random())
-            } else {
-                loadSongs()
-            }
+            if (trendingSongs.isNotEmpty()) openPlayer(trendingSongs.random())
         }
 
-        loadSongs()
-    }
+        // Genre chips -> dedicated genre screen
+        binding.chipBollywood.setOnClickListener { openGenre("Bollywood", "bollywood hits") }
+        binding.chipHindi.setOnClickListener { openGenre("Hindi", "hindi songs") }
+        binding.chipPunjabi.setOnClickListener { openGenre("Punjabi", "punjabi songs") }
+        binding.chipPop.setOnClickListener { openGenre("Pop", "pop songs") }
+        binding.chipChill.setOnClickListener { openGenre("Chill", "chill songs") }
+        binding.chipHiphop.setOnClickListener { openGenre("Hip-Hop", "hip hop songs") }
 
-    private fun loadSongs() {
+        // Load all sections
         repository.trendingAsync { results ->
-            if (results.isNotEmpty()) {
-                mainHandler.post { showSongs(results) }
-            } else {
-                mainHandler.post {
-                    binding.tvHomeEmpty.visibility = View.VISIBLE
-                    binding.tvHomeEmpty.text = "Could not load songs. Check your internet connection."
-                }
+            mainHandler.post {
+                if (results.isNotEmpty()) showIn(binding.rvTrending, results)
+            }
+        }
+        loadSection("bollywood hits", binding.rvBollywood)
+        loadSection("hindi songs", binding.rvHindi)
+        loadSection("punjabi songs", binding.rvPunjabi)
+        loadSection("pop songs", binding.rvPop)
+        loadSection("chill songs", binding.rvChill)
+
+        // Hide loading message after a moment
+        mainHandler.postDelayed({
+            if (_binding != null) binding.tvHomeEmpty.visibility = View.GONE
+        }, 3000)
+    }
+
+    private fun loadSection(query: String, recyclerView: androidx.recyclerview.widget.RecyclerView) {
+        repository.searchAsync(query) { results ->
+            mainHandler.post {
+                if (results.isNotEmpty() && _binding != null) showIn(recyclerView, results)
             }
         }
     }
 
-    private fun showSongs(songs: List<Song>) {
-        if (_binding == null) return
-        allSongs = songs
-        binding.tvHomeEmpty.visibility = View.GONE
+    private fun showIn(recyclerView: androidx.recyclerview.widget.RecyclerView, songs: List<Song>) {
+        recyclerView.adapter = SongsCardAdapter(songs, { openPlayer(it) }, requireContext())
+        if (recyclerView == binding.rvTrending) trendingSongs = songs
+    }
 
-        val shuffled = songs.shuffled()
-        binding.rvQuickPicks.adapter = SongsCardAdapter(shuffled, { openPlayer(it) }, requireContext())
-        binding.rvDiscover.adapter = SongsCardAdapter(shuffled.reversed(), { openPlayer(it) }, requireContext())
+    private fun openGenre(title: String, query: String) {
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, GenreFragment.newInstance(title, query))
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun openPlayer(song: Song) {
-        val fragment = PlayerFragment.newInstance(song)
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
+            .replace(R.id.fragment_container, PlayerFragment.newInstance(song))
             .addToBackStack(null)
             .commit()
     }

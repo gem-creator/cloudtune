@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudTuine Screens</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #050B0F;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    padding: 28px;
+  }
+  h1 { color:#7FD1D0; font-size:26px; margin-bottom:6px; text-align:center; }
+  .sub { color:#71868C; text-align:center; font-size:13px; margin-bottom:26px; }
+  .grid { display:grid; grid-template-columns: repeat(3, 390px); gap:26px; justify-content:center; }
+  .phone {
+    width:390px; height:844px; border-radius:44px; border:3px solid #223A44;
+    background:linear-gradient(135deg,#06131A 0%,#0B2430 55%,#041015 100%);
+    position:relative; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.6);
+  }
+  .status { height:34px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:12px; color:#cfe0e2; }
+  .screen { height:calc(100% - 34px); padding:8px 20px 0; overflow:hidden; position:relative; }
+  .scroll { height:calc(100% - 150px); overflow:hidden; }
+  .teal { color:#7FD1D0; }
+  .muted { color:#A8B5B8; }
+  .bold { font-weight:800; }
+
+  /* common bars */
+  .mini {
+    position:absolute; bottom:86px; left:16px; right:16px; height:64px;
+    background:#102028EE; border:1px solid #34454E; border-radius:34px;
+    display:flex; align-items:center; padding:7px 12px; gap:10px;
+  }
+  .mini-art { width:48px; height:48px; border-radius:50%; object-fit:cover; background:#16333C; }
+  .mini-txt { flex:1; min-width:0; }
+  .mini-txt .t { font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mini-txt .s { font-size:11px; color:#A8B5B8; }
+  .mini-ic { width:34px; height:34px; display:grid; place-items:center; }
+  .pill {
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    height:64px; background:#102028EE; border:1px solid #34454E; border-radius:36px;
+    display:flex; align-items:center; gap:6px; padding:6px;
+  }
+  .pill .nav { width:50px; height:50px; border-radius:50%; display:grid; place-items:center; }
+  .pill .nav.active { background:#142A32; }
+  .pill .nav.active svg { stroke:#FF9800; }
+
+  svg.i { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  svg.i.teal { stroke:#7FD1D0; } svg.i.orange { stroke:#FF9800; } svg.i.salmon { stroke:#FF8A80; }
+
+  .circle-btn { width:46px; height:46px; border-radius:50%; background:#142A32; border:1px solid #2E4E58; display:grid; place-items:center; }
+  .purple-btn { width:56px; height:56px; border-radius:50%; background:#8E24AA; display:grid; place-items:center; }
+  .chip { display:inline-flex; align-items:center; height:40px; padding:0 18px; border-radius:20px; background:#193039; border:1px solid #2A4A54; font-size:13px; font-weight:700; margin-right:8px; white-space:nowrap; }
+  .chip.on { background:#7FD1D0; color:#041015; border:none; }
+  .chip.green { background:#43A047; border:none; }
+  .glass { background:#112A33; border:1px solid #2A4A54; border-radius:24px; }
+  .h-section { font-size:22px; font-weight:800; color:#7FD1D0; margin:20px 0 10px; }
+
+  .card-row { display:flex; gap:12px; overflow:hidden; }
+  .album { width:150px; flex:none; }
+  .album .art { width:150px; height:150px; border-radius:16px; background:linear-gradient(135deg,#1B4A55,#122B33); position:relative; overflow:hidden; }
+  .album .art .cover { position:absolute; inset:0; background-size:cover; background-position:center; }
+  .album .play { position:absolute; bottom:8px; right:8px; width:32px; height:32px; border-radius:50%; background:#14242BDD; display:grid; place-items:center; }
+  .album .n { font-size:13px; font-weight:800; margin-top:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .album .s { font-size:11px; color:#A8B5B8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .recent-row { display:flex; align-items:center; gap:14px; height:60px; border-bottom:1px solid #173039; }
+  .recent-row .q { flex:1; font-size:15px; font-weight:700; }
+
+  .setting-row { display:flex; align-items:center; gap:16px; height:70px; border-bottom:1px solid #22424C; }
+  .setting-row .ic { width:44px; height:44px; border-radius:50%; background:#142A32; display:grid; place-items:center; }
+  .setting-row .lbl { flex:1; font-size:16px; font-weight:700; }
+
+  .splash-wrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .halo { width:200px; height:200px; border-radius:50%; background:#142A32; border:1px solid #2E4E58; display:grid; place-items:center; margin-bottom:24px; }
+  .logo svg { width:130px; height:130px; }
+  .splash-title { font-size:40px; font-weight:800; color:#7FD1D0; }
+  .splash-tag { font-size:15px; color:#A8B5B8; margin-top:6px; }
+  .progress { width:170px; height:4px; border-radius:3px; background:#22424C; margin-top:40px; overflow:hidden; }
+  .progress::after { content:""; display:block; width:55%; height:100%; background:#7FD1D0; }
+</style>
+</head>
+<body>
+<h1>CloudTune — New App Screens</h1>
+<div class="sub">UI concept based on your Airbeats reference screenshots (rendered mockups — actual app is in the APK)</div>
+<div class="grid">
+
+<!-- SPLASH -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen splash-wrap">
+    <div class="halo">
+      <div class="logo">
+        <svg viewBox="0 0 108 108">
+          <path fill="#22333C" d="M54,12a42,42 0 1,1 0,84a42,42 0 1,1 0,-84zM54,18a36,36 0 1,0 0,72a36,36 0 1,0 0,-72z"/>
+          <g transform="translate(16,21) scale(3.15)"><path fill="#1E4A55" d="M19.35,10.04C18.67,6.59 15.64,4 12,4C9.11,4 6.6,5.64 5.35,8.04C2.34,8.36 0,10.91 0,14C0,17.31 2.69,20 6,20H19C21.76,20 24,17.76 24,15C24,12.36 21.95,10.22 19.35,10.04Z"/></g>
+          <g transform="translate(16,16) scale(3.15)"><path fill="#FFFFFF" d="M19.35,10.04C18.67,6.59 15.64,4 12,4C9.11,4 6.6,5.64 5.35,8.04C2.34,8.36 0,10.91 0,14C0,17.31 2.69,20 6,20H19C21.76,20 24,17.76 24,15C24,12.36 21.95,10.22 19.35,10.04Z"/></g>
+          <g transform="translate(36,38) scale(1.8)"><path fill="#2E7D84" d="M12,3V13.55C11.41,13.21 10.73,13 10,13C7.79,13 6,14.79 6,17C6,19.21 7.79,21 10,21C12.21,21 14,19.21 14,17V7H18V3H12Z"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="splash-title">CloudTune</div>
+    <div class="splash-tag">Music in the clouds</div>
+    <div class="progress"></div>
+    <div class="muted" style="font-size:12px;margin-top:12px">Loading your music...</div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen">
+    <div class="scroll">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+        <div class="purple-btn"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <div style="display:flex;gap:8px">
+          <div class="circle-btn"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zM10 21h4"/></svg></div>
+          <div class="circle-btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+          <div class="circle-btn"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg></div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;align-items:center">
+        <div style="font-size:28px;font-weight:800">Hi, UNKNOWN</div>
+        <div style="width:13px;height:13px;border-radius:50%;background:#7FD1D0;margin-left:10px"></div>
+      </div>
+      <div style="margin-top:18px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#1B4A55,#0E2C36);height:170px;position:relative">
+        <div style="display:flex;align-items:center;gap:8px"><svg class="i teal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="teal bold" style="font-size:15px">Infinite Radio</span></div>
+        <div style="font-size:23px;font-weight:800;margin-top:18px">Welcome back,</div>
+        <div style="font-size:13px;margin-top:4px">Continuous radio tuned to your favorites</div>
+        <div style="position:absolute;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#7FD1D0;display:grid;place-items:center"><svg class="i" style="stroke:#041015" viewBox="0 0 24 24"><path fill="#041015" d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div style="margin-top:20px">
+        <span class="chip">History</span><span class="chip">Stats</span><span class="chip">Liked</span><span class="chip">Downloaded</span>
+      </div>
+      <div style="margin-top:12px">
+        <span class="chip">Pop</span><span class="chip">Rock</span><span class="chip">Hip-Hop</span><span class="chip">Chill</span><span class="chip">Electronic</span>
+      </div>
+      <div class="h-section">Quick picks</div>
+      <div class="card-row">
+        <div class="album"><div class="art"><div class="cover" style="background:linear-gradient(135deg,#3B2A5A,#8E24AA)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">Dilruba Dilnasheen</div><div class="s">Hindi • 3:38</div></div>
+        <div class="album"><div class="art"><div class="cover" style="background:linear-gradient(135deg,#1B4A55,#43A047)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">Chubina (Chill)</div><div class="s">East Duo • 2:54</div></div>
+        <div class="album"><div class="art"><div class="cover" style="background:linear-gradient(135deg,#5B3A2A,#B06A3B)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">MC Da Silva</div><div class="s">Indie • 2:10</div></div>
+      </div>
+      <div class="h-section">Discover new gems</div>
+    </div>
+    <div class="mini"><div class="mini-art"></div><div class="mini-txt"><div class="t">Chubina (Chill)</div><div class="s">East Duo</div></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M6 4v16l14-8z"/></svg></div></div>
+    <div class="pill">
+      <div class="nav active"><svg class="i orange" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen">
+    <div class="scroll">
+      <div style="margin-top:14px;height:72px;border-radius:22px;background:#112A33;border:1px solid #2A4A54;display:flex;align-items:center;padding:0 18px;gap:12px">
+        <svg class="i muted" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span class="muted" style="font-size:15px">Search songs, artists, albums...</span>
+      </div>
+      <div style="margin-top:18px"><span class="chip on">Recent Searches</span><span class="chip">Charts</span><span class="chip">Browse all</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px"><span class="bold" style="font-size:19px">Recent Searches</span><span class="salmon" style="font-size:13px">Clear all</span></div>
+      <div style="margin-top:10px">
+        <div class="recent-row"><svg class="i muted" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="q">chubina</span><svg class="i muted" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><svg class="i muted" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        <div class="recent-row"><svg class="i muted" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="q">bollywood hits</span><svg class="i muted" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><svg class="i muted" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        <div class="recent-row"><svg class="i muted" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="q">lofi chill</span><svg class="i muted" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><svg class="i muted" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        <div class="recent-row"><svg class="i muted" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="q">habibi</span><svg class="i muted" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><svg class="i muted" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        <div class="recent-row"><svg class="i muted" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="q">romantic songs</span><svg class="i muted" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><svg class="i muted" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+      </div>
+    </div>
+    <div class="mini"><div class="mini-art"></div><div class="mini-txt"><div class="t">Chubina (Chill)</div><div class="s">East Duo</div></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M6 4v16l14-8z"/></svg></div></div>
+    <div class="pill">
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="nav active"><svg class="i orange" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- DISCOVER -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen">
+    <div class="scroll">
+      <div style="font-size:29px;font-weight:800;color:#7FD1D0;margin-top:14px">Keep listening</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+        <div class="album" style="width:100%"><div class="art" style="width:100%;height:120px"><div class="cover" style="background:linear-gradient(135deg,#8E24AA,#3B2A5A)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">Dilruba Dilnasheen</div><div class="s">Hindi • 3:38</div></div>
+        <div class="album" style="width:100%"><div class="art" style="width:100%;height:120px"><div class="cover" style="background:linear-gradient(135deg,#43A047,#1B4A55)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">Chubina (Chill)</div><div class="s">East Duo • 2:54</div></div>
+        <div class="album" style="width:100%"><div class="art" style="width:100%;height:120px"><div class="cover" style="background:linear-gradient(135deg,#B06A3B,#5B3A2A)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">MC Da Silva</div><div class="s">Indie • 2:10</div></div>
+        <div class="album" style="width:100%"><div class="art" style="width:100%;height:120px"><div class="cover" style="background:linear-gradient(135deg,#1B4A55,#7FD1D0)"></div><div class="play"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></div></div><div class="n">Royalty</div><div class="s">Hindi • 3:12</div></div>
+      </div>
+      <div style="margin-top:24px;height:64px;border-radius:20px;background:#112A33;border:1px solid #2A4A54;display:flex;align-items:center;padding:0 16px;gap:14px">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="bold" style="font-size:15px">Your music account</span>
+      </div>
+      <div class="h-section">Playlists for you</div>
+      <div class="card-row">
+        <div style="width:150px;height:80px;border-radius:18px;background:#112A33;border:1px solid #2A4A54;display:grid;place-items:center;font-weight:800;font-size:14px">Bollywood</div>
+        <div style="width:150px;height:80px;border-radius:18px;background:#112A33;border:1px solid #2A4A54;display:grid;place-items:center;font-weight:800;font-size:14px">Old Hindi</div>
+        <div style="width:150px;height:80px;border-radius:18px;background:#112A33;border:1px solid #2A4A54;display:grid;place-items:center;font-weight:800;font-size:14px">Chill Vibes</div>
+      </div>
+    </div>
+    <div class="mini"><div class="mini-art"></div><div class="mini-txt"><div class="t">Chubina (Chill)</div><div class="s">East Duo</div></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M6 4v16l14-8z"/></svg></div></div>
+    <div class="pill">
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="nav active"><svg class="i orange" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen">
+    <div class="scroll">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:14px">
+        <div><div style="font-size:29px;font-weight:800">Library</div><div class="muted" style="font-size:13px">Saved music in CloudTune</div></div>
+        <div style="display:flex;gap:10px"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zM10 21h4"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.7 3h-4L10 6.1a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.7 3.1h4l.7-3.1a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.6.1-1z"/></svg></div>
+      </div>
+      <div style="margin-top:22px"><span class="chip green">Playlists</span><span class="chip">Songs</span><span class="chip">Albums</span><span class="chip">Artists</span><span class="chip">Local files</span></div>
+      <div style="margin-top:22px;height:58px;border-radius:18px;background:#112A33;border:1px solid #2A4A54;display:flex;align-items:center;padding:0 16px"><span class="teal bold" style="font-size:14px;flex:1">Date added ↓</span><span class="muted" style="font-size:13px">0 playlists</span></div>
+      <div style="margin-top:16px;height:100px;border-radius:22px;background:linear-gradient(135deg,#1B4A55,#0E2C36);display:flex;align-items:center;padding:0 18px;gap:18px">
+        <div style="width:58px;height:58px;border-radius:14px;background:#142A32;display:grid;place-items:center"><svg style="width:30px;height:30px;fill:#FF8A80" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><span style="font-size:21px;font-weight:800">Liked</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+        <div style="height:110px;border-radius:20px;background:#112A33;border:1px solid #2A4A54;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><svg class="i teal" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="bold" style="font-size:14px">Downloaded</span></div>
+        <div style="height:110px;border-radius:20px;background:#112A33;border:1px solid #2A4A54;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><svg class="i teal" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg><span class="bold" style="font-size:14px">Cached</span></div>
+        <div style="height:110px;border-radius:20px;background:#112A33;border:1px solid #2A4A54;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><svg class="i teal" viewBox="0 0 24 24"><path d="M16 6l2 2-5 5-4-4L3 15M21 20H3"/></svg><span class="bold" style="font-size:14px">My Top 50</span></div>
+        <div style="height:110px;border-radius:20px;background:#112A33;border:1px solid #2A4A54;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><svg class="i teal" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg><span class="bold" style="font-size:14px">Local</span></div>
+      </div>
+    </div>
+    <div class="mini"><div class="mini-art"></div><div class="mini-txt"><div class="t">Chubina (Chill)</div><div class="s">East Duo</div></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M6 4v16l14-8z"/></svg></div></div>
+    <div class="pill">
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg></div>
+      <div class="nav active"><svg class="i orange" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="phone">
+  <div class="status"><span>12:23</span><span>███ 📶 🔋50%</span></div>
+  <div class="screen" style="padding:0">
+    <div style="height:120px;background:#0C1E26;border-radius:0 0 34px 34px;border:1px solid #1E3A44;display:grid;place-items:center;font-size:26px;font-weight:800">Settings</div>
+    <div style="padding:32px 20px">
+      <div style="width:130px;height:130px;border-radius:50%;background:#142A32;border:1px solid #2E4E58;margin:auto;display:grid;place-items:center">
+        <svg class="i teal" style="width:56px;height:56px" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v7H5a1 1 0 0 1-1-1zM20 14h-3v7h2a1 1 0 0 0 1-1z"/></svg>
+      </div>
+      <div style="text-align:center;font-size:36px;font-weight:800;color:#7FD1D0;margin-top:20px">CloudTune</div>
+      <div style="text-align:center;color:#A8B5B8;font-size:14px;margin-top:4px">Free music for everyone</div>
+      <div class="teal bold" style="font-size:17px;margin-top:36px;margin-bottom:10px">General settings</div>
+      <div class="glass" style="padding:8px 16px">
+        <div class="setting-row"><div class="ic"><svg class="i teal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-1 1-2s0-2 1-2h3a5 5 0 0 0 5-5c0-5-4-9-10-9z"/></svg></div><span class="lbl">Appearance</span><svg class="i muted" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+        <div class="setting-row"><div class="ic"><svg class="i teal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span class="lbl">Always On Display</span><svg class="i muted" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+        <div class="setting-row"><div class="ic"><svg class="i teal" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><span class="lbl">Account</span><svg class="i muted" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+        <div class="setting-row"><div class="ic"><svg class="i teal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><span class="lbl">Content</span><svg class="i muted" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+        <div class="setting-row" style="border:none"><div class="ic"><svg class="i teal" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></div><span class="lbl">Lyrics</span><svg class="i muted" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+      </div>
+      <div class="teal" style="font-size:14px;margin-top:22px">About CloudTune →</div>
+    </div>
+    <div class="mini"><div class="mini-art"></div><div class="mini-txt"><div class="t">Chubina (Chill)</div><div class="s">East Duo</div></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 6-8 11-8 11z"/></svg></div><div class="mini-ic"><svg class="i" viewBox="0 0 24 24"><path fill="#fff" d="M6 4v16l14-8z"/></svg></div></div>
+    <div class="pill">
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+      <div class="nav"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg></div>
+      <div class="nav active"><svg class="i orange" viewBox="0 0 24 24"><path d="M4 4h12v16H4zM20 4v16"/></svg></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
