@@ -83,9 +83,8 @@
         app:tint="@color/text_secondary" />
 
     <!-- Progress bar -->
-    <ProgressBar
+    <android.widget.SeekBar
         android:id="@+id/pb_progress"
-        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
         android:layout_marginStart="24dp"
@@ -93,6 +92,7 @@
         android:layout_marginTop="34dp"
         android:max="1000"
         android:progressDrawable="@drawable/progress_primary"
+        android:thumb="@null"
         app:layout_constraintTop_toBottomOf="@id/tv_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
